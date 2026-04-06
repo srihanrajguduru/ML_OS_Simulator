@@ -1,0 +1,99 @@
+{
+  "theme_and_archetype": {
+    "theme": "light",
+    "archetype": "4 (Swiss & High-Contrast)",
+    "rationale": "Educational/technical developer tool. Requires authority, clarity, and function-first design. Swiss Brutalist aesthetic focuses on objective data presentation over decoration."
+  },
+  "typography": {
+    "primary_font": "IBM Plex Sans",
+    "mono_font": "IBM Plex Mono",
+    "hierarchy": {
+      "h1": "text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900",
+      "h2": "text-xl font-medium tracking-tight text-slate-800",
+      "h3": "text-lg font-medium text-slate-800",
+      "h4": "text-xs font-semibold uppercase tracking-[0.2em] text-slate-500",
+      "body": "text-sm text-slate-600 leading-relaxed",
+      "mono": "font-mono text-sm tracking-tight"
+    },
+    "rules": "Never use Inter for headings. Use IBM Plex Mono for Event Log, memory addresses, and metrics."
+  },
+  "colors": {
+    "background": {
+      "page": "bg-slate-50",
+      "card": "bg-white",
+      "header": "bg-white/80 backdrop-blur-xl"
+    },
+    "text": {
+      "primary": "text-slate-900",
+      "secondary": "text-slate-500"
+    },
+    "border": "border-slate-200",
+    "states": {
+      "running": "bg-blue-600 text-white",
+      "ready": "bg-amber-400 text-slate-900",
+      "blocked": "bg-red-600 text-white",
+      "terminated": "bg-slate-700 text-white",
+      "page_fault": "bg-rose-500 text-white animate-pulse"
+    }
+  },
+  "spacing_and_layout": {
+    "scale": "Generous Spacing: p-4 to p-6 inside cards.",
+    "grid_strategy": "MODE B: THE CONTROL ROOM GRID",
+    "layout_structure": {
+      "container": "max-w-[1600px] mx-auto p-4 md:p-6",
+      "top_bar": "Sticky top, z-50, backdrop-blur-xl py-4 px-6 border-b border-slate-200",
+      "main_grid": "grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6 mt-6",
+      "spans": {
+        "cpu_timeline": "col-span-1 lg:col-span-3 row-span-2",
+        "metrics_panel": "col-span-1 lg:col-span-1 row-span-2",
+        "process_table": "col-span-1 lg:col-span-2",
+        "memory_view": "col-span-1 lg:col-span-1",
+        "io_queue": "col-span-1 lg:col-span-1",
+        "event_log": "col-span-1 lg:col-span-full"
+      }
+    }
+  },
+  "surface_styles": {
+    "cards": "bg-white rounded-md border border-slate-200 shadow-sm",
+    "cards_hover": "hover:shadow-md transition-shadow duration-200",
+    "glass": "bg-white/80 backdrop-blur-xl border-b border-slate-200",
+    "rules": "Max 6px (rounded-md) border radius for technical look. Flat backgrounds, clear borders."
+  },
+  "components": {
+    "control_panel": "Shadcn Select, Switch (Mode toggle), Button (Play/Pause/Reset), Slider (Speed). Use distinct Phosphor icons.",
+    "cpu_timeline": "Horizontal Gantt chart. X-axis = time (ticks). Pill-shaped blocks with Process ID, color-coded by state.",
+    "process_table": "Shadcn Table. Badges for states.",
+    "memory_view": "Grid of memory frames (square aspect ratio). Occupied frames show PID and process color. Empty frames are bg-slate-100.",
+    "io_queue": "Vertical flex list of waiting processes with countdown timers.",
+    "event_log": "Scrollable area, mono font. Timestamped entries with state-specific text colors.",
+    "explanation_mode": "Contextual Shadcn Alert/Callout box below the header, updating every tick with plain-english explanations."
+  },
+  "motion_and_interactions": {
+    "tick_duration_ms": 500,
+    "framer_motion": {
+      "layout": true,
+      "process_entry": "initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}",
+      "tick_transition": "ease-linear duration-500"
+    }
+  },
+  "icons_and_media": {
+    "library": "@phosphor-icons/react",
+    "rationale": "Crisp, technical aesthetic.",
+    "image_urls": []
+  },
+  "accessibility_and_testing": {
+    "contrast": "Ensure sufficient contrast for text on state colors.",
+    "data_testid": "MANDATORY on all buttons, sliders, process rows, memory frames, and timeline blocks."
+  },
+  "instructions_to_main_agent": [
+    "1. Initialize React, Tailwind, and Shadcn UI (JS).",
+    "2. Install fonts 'IBM Plex Sans' and 'IBM Plex Mono'.",
+    "3. Install @phosphor-icons/react, framer-motion, recharts, and lucide-react (if Shadcn needs it).",
+    "4. Scaffold the Mode B 'Control Room' Grid layout exactly.",
+    "5. Build the Simulation Engine (React state) that ticks based on the speed slider (default 500ms).",
+    "6. Build the CPU Timeline (Gantt) mapping states over time.",
+    "7. Add Local OS vs Data Center toggle (DC mode should show faster I/O or multi-node Gantt lanes).",
+    "8. Implement Explanation Mode conditionally showing text for each tick's event.",
+    "9. DO NOT use purple or teal colors. Stick to the provided strict palette."
+  ]
+}
