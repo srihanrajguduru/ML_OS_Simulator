@@ -1,34 +1,171 @@
-.App-logo {
-    height: 40vmin;
-    pointer-events: none;
+/* IBM Plex Sans & Mono from Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap');
+
+.font-ibm-plex {
+  font-family: 'IBM Plex Sans', sans-serif;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-    .App-logo {
-        animation: App-logo-spin infinite 20s linear;
-    }
+.font-mono {
+  font-family: 'IBM Plex Mono', monospace !important;
 }
 
-.App-header {
-    background-color: #0f0f10;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    font-size: calc(10px + 2vmin);
-    color: white;
+/* Animation utilities */
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(239, 68, 68, 0);
+  }
 }
 
-.App-link {
-    color: #61dafb;
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
 }
 
-@keyframes App-logo-spin {
-    from {
-        transform: rotate(0deg);
-    }
-    to {
-        transform: rotate(360deg);
-    }
+/* Custom scrollbar for logs */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: #f1f5f9;
+  border-radius: 3px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 3px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Gantt chart grid pattern */
+.gantt-grid {
+  background-image: repeating-linear-gradient(
+    90deg,
+    #e2e8f0 0px,
+    #e2e8f0 1px,
+    transparent 1px,
+    transparent 40px
+  );
+}
+
+/* Process state animations */
+.state-running {
+  animation: running-pulse 1s ease-in-out infinite;
+}
+
+@keyframes running-pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.02);
+  }
+}
+
+/* Memory frame hover effect */
+.memory-frame:hover {
+  transform: scale(1.1);
+  z-index: 10;
+}
+
+/* Timeline block entrance */
+.timeline-block-enter {
+  animation: slide-in 0.3s ease-out;
+}
+
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(-10px) scaleX(0);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scaleX(1);
+  }
+}
+
+/* Page fault flash */
+.page-fault-flash {
+  animation: fault-flash 0.5s ease-in-out;
+}
+
+@keyframes fault-flash {
+  0%, 100% {
+    background-color: inherit;
+  }
+  50% {
+    background-color: #fecaca;
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .control-panel-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Override Tailwind defaults for better typography */
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Focus styles for accessibility */
+button:focus-visible,
+select:focus-visible,
+input:focus-visible {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}
+
+/* Badge state colors - consistent with design */
+.badge-running {
+  background-color: #2563eb;
+  color: white;
+}
+
+.badge-ready {
+  background-color: #fbbf24;
+  color: #1e293b;
+}
+
+.badge-waiting {
+  background-color: #f97316;
+  color: white;
+}
+
+.badge-blocked {
+  background-color: #dc2626;
+  color: white;
+}
+
+.badge-terminated {
+  background-color: #334155;
+  color: white;
+}
+
+/* Card hover effects */
+.card-interactive:hover {
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+/* Progress bar styling */
+.progress-bar {
+  background: linear-gradient(90deg, #3b82f6 0%, #2563eb 100%);
+}
+
+/* Slider track styling */
+input[type="range"]::-webkit-slider-track {
+  background: #e2e8f0;
+  border-radius: 4px;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  background: #3b82f6;
 }
